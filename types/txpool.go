@@ -3,7 +3,6 @@ package types
 import (
 	"github.com/ethereum/go-ethereum/common"
 	"github.com/ethereum/go-ethereum/common/hexutil"
-	"github.com/ethereum/go-ethereum/core/types"
 )
 
 // TxpoolStatus represents the status of the transaction pool
@@ -33,12 +32,12 @@ type TxpoolInspect struct {
 
 // TxpoolContentFrom represents the content of transactions from a specific address
 type TxpoolContentFrom struct {
-	Pending map[string]types.Transaction `json:"pending"`
-	Queued  map[string]types.Transaction `json:"queued"`
+	Pending map[string]TransactionDetail `json:"pending"`
+	Queued  map[string]TransactionDetail `json:"queued"`
 }
 
 // TxpoolContent represents the content of all transactions in the pool
 type TxpoolContent struct {
-	Pending map[common.Address]map[string]types.Transaction `json:"pending"`
-	Queued  map[common.Address]map[string]types.Transaction `json:"queued"`
+	Pending map[common.Address]map[string]TransactionDetail `json:"pending"`
+	Queued  map[common.Address]map[string]TransactionDetail `json:"queued"`
 }

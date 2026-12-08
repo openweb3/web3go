@@ -13,9 +13,9 @@ var _ = (*accountPendingTransactionsMarshaling)(nil)
 // MarshalJSON marshals as JSON.
 func (a AccountPendingTransactions) MarshalJSON() ([]byte, error) {
 	type AccountPendingTransactions struct {
-		PendingTransactions []Transaction      `json:"pendingTransactions"`
-		FirstTxStatus       *TransactionStatus `json:"firstTxStatus,omitempty"`
-		PendingCount        hexutil.Uint64     `json:"pendingCount"`
+		PendingTransactions []TransactionDetail `json:"pendingTransactions"`
+		FirstTxStatus       *TransactionStatus  `json:"firstTxStatus,omitempty"`
+		PendingCount        hexutil.Uint64      `json:"pendingCount"`
 	}
 	var enc AccountPendingTransactions
 	enc.PendingTransactions = a.PendingTransactions
@@ -27,9 +27,9 @@ func (a AccountPendingTransactions) MarshalJSON() ([]byte, error) {
 // UnmarshalJSON unmarshals from JSON.
 func (a *AccountPendingTransactions) UnmarshalJSON(input []byte) error {
 	type AccountPendingTransactions struct {
-		PendingTransactions []Transaction      `json:"pendingTransactions"`
-		FirstTxStatus       *TransactionStatus `json:"firstTxStatus,omitempty"`
-		PendingCount        *hexutil.Uint64    `json:"pendingCount"`
+		PendingTransactions []TransactionDetail `json:"pendingTransactions"`
+		FirstTxStatus       *TransactionStatus  `json:"firstTxStatus,omitempty"`
+		PendingCount        *hexutil.Uint64     `json:"pendingCount"`
 	}
 	var dec AccountPendingTransactions
 	if err := json.Unmarshal(input, &dec); err != nil {

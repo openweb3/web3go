@@ -153,6 +153,31 @@ type blockMarshaling struct {
 	ParentBeaconBlockRoot *common.Hash          `json:"parentBeaconBlockRoot,omitempty"`
 }
 
+// Post-quantum signature scheme ids returned by Conflux eSpace.
+// See conflux-rust PqSignature: 1 ML-DSA-44, 2 FN-DSA-512, 3 SLH-DSA-SHA2-128s, 4 LMS.
+const (
+	PqSchemeMLDSA44        uint64 = 1
+	PqSchemeFNDSA512       uint64 = 2
+	PqSchemeSLHDSASha2128s uint64 = 3
+	PqSchemeLMS            uint64 = 4
+)
+
+// PqSignature is the post-quantum signature of a 1559 or 7702 transaction.
+// When it is set, the transaction's v, r and s are zero.
+//
+//go:generate gencodec -type PqSignature -field-override pqSignatureMarshaling -out gen_pq_signature_json.go
+type PqSignature struct {
+	Scheme    uint64 `json:"scheme"    gencodec:"required"`
+	PublicKey []byte `json:"publicKey" gencodec:"required"`
+	Signature []byte `json:"signature" gencodec:"required"`
+}
+
+type pqSignatureMarshaling struct {
+	Scheme    hexutil.Uint64 `json:"scheme"`
+	PublicKey hexutil.Bytes  `json:"publicKey"`
+	Signature hexutil.Bytes  `json:"signature"`
+}
+
 // "testomit" tag is used to omit the field in rpc test, omit when testomit is true and un-omit when testomit is false.
 //
 //go:generate gencodec -type TransactionDetail -field-override plainTransactionMarshaling -out gen_plain_transaction_json.go
@@ -187,13 +212,21 @@ type TransactionDetail struct {
 	V                *big.Int        `json:"v"                              gencodec:"required"`
 	Value            *big.Int        `json:"value"                          gencodec:"required"`
 	YParity          *uint64         `json:"yParity,omitempty"`
+	// PqSignature is set for a post-quantum signature. v, r and s are zero in that case.
+	PqSignature *PqSignature `json:"pqSignature,omitempty"`
 }
 
 // ToEthTransaction converts the transaction detail using go-ethereum's JSON validation.
 // Blob transactions (type 0x3) are not supported: TransactionDetail does not retain
 // maxFeePerBlobGas or blobVersionedHashes from the RPC response, so conversion
 // returns a go-ethereum validation error for the missing required fields.
+// Post-quantum transactions are not supported: go-ethereum has no representation
+// for pqSignature, and v, r and s are zero for those transactions.
 func (t *TransactionDetail) ToEthTransaction() (*ethtypes.Transaction, error) {
+	if t.PqSignature != nil {
+		return nil, errors.New("post-quantum transactions cannot be converted to go-ethereum transactions")
+	}
+
 	data, err := json.Marshal(t)
 	if err != nil {
 		return nil, err
@@ -234,6 +267,7 @@ type plainTransactionMarshaling struct {
 	V                    *hexutil.Big                    `json:"v"`
 	Value                *hexutil.Big                    `json:"value"`
 	YParity              *hexutil.Uint64                 `json:"yParity,omitempty"`
+	PqSignature          *PqSignature                    `json:"pqSignature,omitempty"`
 }
 
 // "testomit" tag is used to omit the field in rpc test, omit when testomit is true and un-omit when testomit is false.

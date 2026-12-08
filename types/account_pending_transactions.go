@@ -44,13 +44,13 @@ func (t *TransactionStatus) UnmarshalJSON(data []byte) error {
 
 //go:generate gencodec -type AccountPendingTransactions -field-override accountPendingTransactionsMarshaling -out gen_account_pending_transactions_json.go
 type AccountPendingTransactions struct {
-	PendingTransactions []Transaction      `json:"pendingTransactions"`
-	FirstTxStatus       *TransactionStatus `json:"firstTxStatus,omitempty"`
-	PendingCount        uint64             `json:"pendingCount"`
+	PendingTransactions []TransactionDetail `json:"pendingTransactions"`
+	FirstTxStatus       *TransactionStatus  `json:"firstTxStatus,omitempty"`
+	PendingCount        uint64              `json:"pendingCount"`
 }
 
 type accountPendingTransactionsMarshaling struct {
-	PendingTransactions []Transaction      `json:"pendingTransactions"`
-	FirstTxStatus       *TransactionStatus `json:"firstTxStatus,omitempty"`
-	PendingCount        hexutil.Uint64     `json:"pendingCount"`
+	PendingTransactions []TransactionDetail `json:"pendingTransactions"`
+	FirstTxStatus       *TransactionStatus  `json:"firstTxStatus,omitempty"`
+	PendingCount        hexutil.Uint64      `json:"pendingCount"`
 }

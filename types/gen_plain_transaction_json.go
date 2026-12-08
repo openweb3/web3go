@@ -43,6 +43,7 @@ func (t TransactionDetail) MarshalJSON() ([]byte, error) {
 		V                    *hexutil.Big                 `json:"v"                              gencodec:"required"`
 		Value                *hexutil.Big                 `json:"value"                          gencodec:"required"`
 		YParity              *hexutil.Uint64              `json:"yParity,omitempty"`
+		PqSignature          *PqSignature                 `json:"pqSignature,omitempty"`
 	}
 	var enc TransactionDetail
 	enc.Accesses = t.Accesses
@@ -71,6 +72,7 @@ func (t TransactionDetail) MarshalJSON() ([]byte, error) {
 	enc.V = (*hexutil.Big)(t.V)
 	enc.Value = (*hexutil.Big)(t.Value)
 	enc.YParity = (*hexutil.Uint64)(t.YParity)
+	enc.PqSignature = t.PqSignature
 	return json.Marshal(&enc)
 }
 
@@ -103,6 +105,7 @@ func (t *TransactionDetail) UnmarshalJSON(input []byte) error {
 		V                    *hexutil.Big                 `json:"v"                              gencodec:"required"`
 		Value                *hexutil.Big                 `json:"value"                          gencodec:"required"`
 		YParity              *hexutil.Uint64              `json:"yParity,omitempty"`
+		PqSignature          *PqSignature                 `json:"pqSignature,omitempty"`
 	}
 	var dec TransactionDetail
 	if err := json.Unmarshal(input, &dec); err != nil {
@@ -192,6 +195,9 @@ func (t *TransactionDetail) UnmarshalJSON(input []byte) error {
 	t.Value = (*big.Int)(dec.Value)
 	if dec.YParity != nil {
 		t.YParity = (*uint64)(dec.YParity)
+	}
+	if dec.PqSignature != nil {
+		t.PqSignature = dec.PqSignature
 	}
 	return nil
 }
