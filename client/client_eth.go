@@ -282,7 +282,17 @@ func (c *RpcEthClient) TransactionReceipt(txHash common.Hash) (val *types.Receip
 // Returns pending transactions for a given account.
 // Note: support for conflux network
 func (c *RpcEthClient) AccountPendingTransactions(addr common.Address, startNonce *big.Int, limit *uint64) (val *types.AccountPendingTransactions, err error) {
-	err = c.CallContext(c.getContext(), &val, "eth_getAccountPendingTransactions", addr, startNonce, limit)
+	// Encode as JSON-RPC quantities (hex strings); *big.Int and *uint64 would
+	// otherwise be marshaled as plain JSON numbers and rejected by the node.
+	var _startNonce *hexutil.Big
+	if startNonce != nil {
+		_startNonce = (*hexutil.Big)(startNonce)
+	}
+	var _limit *hexutil.Uint64
+	if limit != nil {
+		_limit = (*hexutil.Uint64)(limit)
+	}
+	err = c.CallContext(c.getContext(), &val, "eth_getAccountPendingTransactions", addr, _startNonce, _limit)
 	return
 }
 

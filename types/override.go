@@ -26,14 +26,14 @@ type StateOverride map[common.Address]OverrideAccount
 
 // BlockOverrides is a set of header fields to override.
 type BlockOverrides struct {
-	Number        *hexutil.Big
-	Difficulty    *hexutil.Big // No-op if we're simulating post-merge calls.
-	Time          *hexutil.Uint64
-	GasLimit      *hexutil.Uint64
-	FeeRecipient  *common.Address
-	PrevRandao    *common.Hash
-	BaseFeePerGas *hexutil.Big
-	BlobBaseFee   *hexutil.Big
-	BeaconRoot    *common.Hash
-	Withdrawals   *types.Withdrawals
+	Number        *hexutil.Big       `json:"number,omitempty"`
+	Difficulty    *hexutil.Big       `json:"difficulty,omitempty"` // No-op if we're simulating post-merge calls.
+	Time          *hexutil.Uint64    `json:"time,omitempty"`
+	GasLimit      *hexutil.Uint64    `json:"gasLimit,omitempty"`
+	FeeRecipient  *common.Address    `json:"feeRecipient,omitempty"`
+	PrevRandao    *common.Hash       `json:"prevRandao,omitempty"`
+	BaseFeePerGas *hexutil.Big       `json:"baseFeePerGas,omitempty"`
+	BlobBaseFee   *hexutil.Big       `json:"blobBaseFee,omitempty"`
+	BeaconRoot    *common.Hash       `json:"beaconRoot,omitempty"`
+	Withdrawals   *types.Withdrawals `json:"withdrawals,omitempty"`
 }
